@@ -2,7 +2,7 @@
 
 RentHub is a full-stack equipment rental marketplace that connects customers with verified local equipment owners. This repository contains the Next.js frontend: the public catalogue, authentication, role-based dashboards, analytics and Stripe payment pages.
 
-- **Live URL:** _To be updated after deployment_
+- **Live URL:** [https://renthub-frontend-chi.vercel.app](https://renthub-frontend-chi.vercel.app)
 - **Backend repository:** [sabbircodeh083/renthub_backend](https://github.com/sabbircodeh083/renthub_backend)
 
 ## Purpose
