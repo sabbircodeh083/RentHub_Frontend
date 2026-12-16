@@ -1,15 +1,30 @@
-import { Geist, Geist_Mono } from "next/font/google"
-
-import "./globals.css"
+import type { Metadata } from "next"
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { Toaster } from "@/components/ui/sonner"
+import { cn } from "@/lib/utils"
+import "./globals.css"
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" })
 
-const fontMono = Geist_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-geist-mono",
 })
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+})
+
+export const metadata: Metadata = {
+  title: {
+    default: "RentHub — Rent Equipment From Verified Local Owners",
+    template: "%s | RentHub",
+  },
+  description:
+    "RentHub is an equipment rental marketplace connecting customers with verified owners of construction, photography, agriculture, vehicle, event and electronic equipment.",
+}
 
 export default function RootLayout({
   children,
@@ -20,10 +35,19 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={cn(
+        "antialiased",
+        geist.variable,
+        geistMono.variable,
+        spaceGrotesk.variable,
+        "font-sans"
+      )}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="min-h-svh flex flex-col">
+        <ThemeProvider>
+          {children}
+          <Toaster richColors position="top-center" />
+        </ThemeProvider>
       </body>
     </html>
   )
