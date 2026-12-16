@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google"
+import { SessionProvider } from "@/components/session-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { cn } from "@/lib/utils"
@@ -45,8 +46,10 @@ export default function RootLayout({
     >
       <body className="min-h-svh flex flex-col">
         <ThemeProvider>
-          {children}
-          <Toaster richColors position="top-center" />
+          <SessionProvider>
+            {children}
+            <Toaster richColors position="top-center" />
+          </SessionProvider>
         </ThemeProvider>
       </body>
     </html>
