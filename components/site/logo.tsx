@@ -7,9 +7,16 @@ type LogoProps = {
   className?: string
   /** Hide the wordmark and render only the mark (used in compact layouts). */
   markOnly?: boolean
+  /** Force light wordmark text for dark surfaces like the dashboard sidebar. */
+  inverted?: boolean
 }
 
-export function Logo({ href = "/", className, markOnly = false }: LogoProps) {
+export function Logo({
+  href = "/",
+  className,
+  markOnly = false,
+  inverted = false,
+}: LogoProps) {
   return (
     <Link
       href={href}
@@ -23,7 +30,12 @@ export function Logo({ href = "/", className, markOnly = false }: LogoProps) {
         <Wrench className="size-5" strokeWidth={2.5} />
       </span>
       {!markOnly && (
-        <span className="font-heading text-xl font-bold tracking-tight text-foreground">
+        <span
+          className={cn(
+            "font-heading text-xl font-bold tracking-tight",
+            inverted ? "text-white" : "text-foreground"
+          )}
+        >
           RentHub
           <span className="ml-0.5 inline-block size-1.5 rounded-full bg-primary align-middle" />
         </span>
