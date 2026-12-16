@@ -34,7 +34,7 @@ function createAuthBundle() {
             type: "string",
             required: false,
             defaultValue: "customer",
-            input: false,
+            input: true,
           },
           phone: {
             type: "string",
@@ -54,6 +54,20 @@ function createAuthBundle() {
         google: {
           clientId: process.env.GOOGLE_CLIENT_ID as string,
           clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+        },
+      },
+      databaseHooks: {
+        user: {
+          create: {
+            // Self-registration may only create customers or owners. Admin
+            // accounts are created by seeding or promoted by an admin. Google
+            // sign-ups never send a role, so they fall back to customer.
+            before: async (user) => {
+              const requestedRole = (user as { role?: unknown }).role
+              const role = requestedRole === "owner" ? "owner" : "customer"
+              return { data: { ...user, role } }
+            },
+          },
         },
       },
       plugins: [jwt(), nextCookies()],
