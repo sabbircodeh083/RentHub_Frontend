@@ -1,3 +1,4 @@
+import { BackToTop } from "@/components/site/back-to-top"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
 import { SkipLink } from "@/components/site/skip-link"
@@ -15,6 +16,7 @@ export default function SiteLayout({
         {children}
       </main>
       <SiteFooter />
+      <BackToTop />
     </div>
   )
 }
