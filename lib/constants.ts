@@ -2,6 +2,11 @@ import type { BookingStatus, EquipmentStatus } from "@/lib/types"
 
 export const SITE_NAME = "RentHub"
 
+/** Canonical public URL used for metadata, sitemap and robots. */
+export const SITE_URL = (
+  process.env.BETTER_AUTH_URL || "https://renthub-frontend-chi.vercel.app"
+).replace(/\/+$/, "")
+
 export const EQUIPMENT_CATEGORIES = [
   "Construction Equipment",
   "Photography Equipment",
