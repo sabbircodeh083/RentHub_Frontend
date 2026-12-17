@@ -19,6 +19,7 @@ import {
 import { toast } from "sonner"
 import { useSessionContext } from "@/components/session-provider"
 import { Logo } from "@/components/site/logo"
+import { SkipLink } from "@/components/site/skip-link"
 import { ThemeToggle } from "@/components/site/theme-toggle"
 import { UserMenu } from "@/components/site/user-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -275,6 +276,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-svh bg-muted/20">
+      <SkipLink />
       <aside className="sticky top-0 hidden h-svh w-64 shrink-0 flex-col bg-sidebar text-sidebar-foreground lg:flex">
         <SidebarContent
           role={role}
@@ -346,7 +348,13 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 p-4 sm:p-6 lg:p-8"
+        >
+          {children}
+        </main>
       </div>
     </div>
   )
