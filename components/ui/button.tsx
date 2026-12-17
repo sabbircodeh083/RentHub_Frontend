@@ -1,3 +1,4 @@
+import { isValidElement } from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -43,12 +44,23 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  nativeButton,
+  render,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+  // Base UI defaults `nativeButton` to true. When `render` swaps the root for
+  // something other than <button> (e.g. a Next.js Link), it must be false so
+  // Base UI does not warn or apply button-only semantics to an anchor.
+  const rendersNativeButton =
+    render === undefined ||
+    (isValidElement(render) && render.type === "button")
+
   return (
     <ButtonPrimitive
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
+      nativeButton={nativeButton ?? rendersNativeButton}
+      render={render}
       {...props}
     />
   )
