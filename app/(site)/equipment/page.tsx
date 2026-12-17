@@ -1,31 +1,12 @@
 import { Suspense } from "react"
 import type { Metadata } from "next"
 import { EquipmentBrowser } from "@/components/equipment/equipment-browser"
-import { Skeleton } from "@/components/ui/skeleton"
+import { EquipmentBrowserSkeleton } from "@/components/equipment/equipment-browser-skeleton"
 
 export const metadata: Metadata = {
   title: "All Equipment",
   description:
     "Browse every approved equipment listing on RentHub. Search by name, location or category and filter by rental type, price range and availability.",
-}
-
-function BrowserFallback() {
-  return (
-    <div className="page-shell py-10 lg:py-14">
-      <div className="flex items-center justify-between gap-4">
-        <Skeleton className="h-10 w-full max-w-xl" />
-        <Skeleton className="hidden h-10 w-28 lg:block" />
-      </div>
-      <div className="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
-        <Skeleton className="hidden h-[480px] rounded-2xl lg:block" />
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, index) => (
-            <Skeleton key={index} className="h-96 rounded-2xl" />
-          ))}
-        </div>
-      </div>
-    </div>
-  )
 }
 
 export default function EquipmentPage() {
@@ -46,7 +27,7 @@ export default function EquipmentPage() {
         </div>
       </section>
 
-      <Suspense fallback={<BrowserFallback />}>
+      <Suspense fallback={<EquipmentBrowserSkeleton />}>
         <EquipmentBrowser />
       </Suspense>
     </>
