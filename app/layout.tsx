@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google"
 import { SessionProvider } from "@/components/session-provider"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -25,6 +25,14 @@ export const metadata: Metadata = {
   },
   description:
     "RentHub is an equipment rental marketplace connecting customers with verified owners of construction, photography, agriculture, vehicle, event and electronic equipment.",
+}
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
+    { media: "(prefers-color-scheme: dark)", color: "#17151f" },
+  ],
 }
 
 export default function RootLayout({
