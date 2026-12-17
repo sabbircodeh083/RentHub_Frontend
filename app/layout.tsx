@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google"
 import { SessionProvider } from "@/components/session-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
+import { SITE_NAME, SITE_URL } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 import "./globals.css"
 
@@ -18,13 +19,29 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
 })
 
+const SITE_DESCRIPTION =
+  "RentHub is an equipment rental marketplace connecting customers with verified owners of construction, photography, agriculture, vehicle, event and electronic equipment."
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
     default: "RentHub — Rent Equipment From Verified Local Owners",
     template: "%s | RentHub",
   },
-  description:
-    "RentHub is an equipment rental marketplace connecting customers with verified owners of construction, photography, agriculture, vehicle, event and electronic equipment.",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: "RentHub — Rent Equipment From Verified Local Owners",
+    description: SITE_DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "RentHub — Rent Equipment From Verified Local Owners",
+    description: SITE_DESCRIPTION,
+  },
 }
 
 export const viewport: Viewport = {
