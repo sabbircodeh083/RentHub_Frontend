@@ -1,6 +1,6 @@
 import { apiFetch } from "@/lib/api"
 
-export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
+export const MAX_IMAGE_BYTES = 3 * 1024 * 1024
 export const ACCEPTED_IMAGE_TYPES = [
   "image/jpeg",
   "image/png",
@@ -24,8 +24,8 @@ function readFileAsDataUrl(file: File) {
 }
 
 /**
- * Uploads an image through the backend imgbb proxy and returns its public URL.
- * The imgbb API key never reaches the browser.
+ * Uploads an image through the backend upload endpoint and returns its public
+ * URL. The image is stored server-side, so no third-party API key is exposed.
  */
 export async function uploadImageFile(file: File) {
   if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) {
@@ -33,7 +33,7 @@ export async function uploadImageFile(file: File) {
   }
 
   if (file.size > MAX_IMAGE_BYTES) {
-    throw new Error("Image must be 5 MB or smaller.")
+    throw new Error("Image must be 3 MB or smaller.")
   }
 
   const dataUrl = await readFileAsDataUrl(file)

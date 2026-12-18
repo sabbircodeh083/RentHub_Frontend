@@ -22,8 +22,8 @@ type ImageUploadFieldProps = {
 }
 
 /**
- * Image picker that uploads through the backend imgbb proxy and also accepts
- * a direct image URL. Used for profile photos and equipment images.
+ * Image picker that uploads through the backend and also accepts a direct
+ * image URL. Used for profile photos and equipment images.
  */
 export function ImageUploadField({
   id = "image-upload",
@@ -153,7 +153,7 @@ export function ImageUploadField({
       </div>
 
       <p className="text-xs leading-relaxed text-muted-foreground">
-        {hint ?? "JPEG, PNG, WEBP or GIF up to 5 MB. Uploads are stored on imgbb."}
+        {hint ?? "JPEG, PNG, WEBP or GIF up to 3 MB. Uploads are stored securely by RentHub."}
       </p>
       {uploadError && (
         <p className="text-xs font-medium text-destructive" role="alert">
