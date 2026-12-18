@@ -54,12 +54,32 @@ export function PaymentSuccess() {
   const sessionId = searchParams.get("session_id") ?? ""
   const { user, isAuthenticated, isPending } = useSessionContext()
   const [retryKey, setRetryKey] = useState(0)
+  const [autoChecks, setAutoChecks] = useState(0)
   const [result, setResult] = useState<VerifyResult | null>(null)
 
   const isCustomer = user?.role === "customer"
   const canVerify =
     !isPending && isAuthenticated && isCustomer && Boolean(sessionId)
   const requestKey = `${sessionId}#${retryKey}`
+  const waitingForPayment =
+    result?.key === requestKey &&
+    result.status === "success" &&
+    result.paid === false &&
+    Boolean(result.booking)
+
+  // Stripe can take a few seconds to mark a session as paid. Re-verify
+  // automatically a handful of times so the "still processing" message clears
+  // on its own once the payment succeeds.
+  useEffect(() => {
+    if (!waitingForPayment || autoChecks >= 5) return
+
+    const timer = window.setTimeout(() => {
+      setAutoChecks((count) => count + 1)
+      setRetryKey((key) => key + 1)
+    }, 2500)
+
+    return () => window.clearTimeout(timer)
+  }, [waitingForPayment, autoChecks])
 
   useEffect(() => {
     if (!canVerify) return
@@ -222,7 +242,10 @@ export function PaymentSuccess() {
             </h1>
             <p className="mt-1.5 text-sm text-muted-foreground">
               Stripe has not marked this checkout as paid yet. This can take a
-              moment. Check again shortly or review My Rentals for updates.
+              moment.{" "}
+              {autoChecks < 5
+                ? "We are checking again automatically."
+                : "Check again shortly or review My Rentals for updates."}
             </p>
           </div>
         </div>
@@ -230,7 +253,10 @@ export function PaymentSuccess() {
         <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
-            onClick={() => setRetryKey((key) => key + 1)}
+            onClick={() => {
+              setAutoChecks(0)
+              setRetryKey((key) => key + 1)
+            }}
           >
             <RefreshCw className="size-4" />
             Check again

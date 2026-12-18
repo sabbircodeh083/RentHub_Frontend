@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import {
   CalendarDays,
+  CheckCircle2,
   ClipboardList,
   CreditCard,
   ExternalLink,
@@ -44,15 +45,20 @@ import type { Booking, Paginated } from "@/lib/types"
 
 const PAGE_SIZE = 8
 
+type MyBookingsResponse = Paginated<Booking> & {
+  unpaidCount?: number
+}
+
 export function CustomerRentals() {
   const [page, setPage] = useState(1)
   const [payingId, setPayingId] = useState<string | null>(null)
   const [cancelTarget, setCancelTarget] = useState<Booking | null>(null)
   const [cancelling, setCancelling] = useState(false)
 
-  const { data, loading, refreshing, error, refresh } = useApi<
-    Paginated<Booking>
-  >(`/bookings/my?page=${page}&limit=${PAGE_SIZE}`)
+  const { data, loading, refreshing, error, refresh } =
+    useApi<MyBookingsResponse>(
+      `/bookings/my?page=${page}&limit=${PAGE_SIZE}`
+    )
 
   async function handlePay(booking: Booking) {
     setPayingId(booking.id)
@@ -99,6 +105,14 @@ export function CustomerRentals() {
 
   const bookings = data?.items ?? []
   const firstLoad = loading && !data
+  const unpaidCount =
+    data?.unpaidCount ??
+    bookings.filter(
+      (booking) =>
+        booking.paymentStatus === "unpaid" &&
+        booking.bookingStatus !== "cancelled"
+    ).length
+  const hasBookings = (data?.total ?? 0) > 0
 
   return (
     <div className="space-y-6">
@@ -113,14 +127,30 @@ export function CustomerRentals() {
         }
       />
 
-      <div className="flex items-start gap-2.5 rounded-xl border border-border bg-card p-3.5 text-sm text-muted-foreground">
-        <Info className="mt-0.5 size-4 shrink-0 text-primary" />
-        <p>
-          Unpaid bookings stay pending until you complete Stripe Checkout. Paid
-          bookings are confirmed immediately, and the owner updates their status
-          as the rental progresses.
-        </p>
-      </div>
+      {!error && data && unpaidCount > 0 && (
+        <div className="flex items-start gap-2.5 rounded-xl border border-primary/30 bg-primary/10 p-3.5 text-sm text-muted-foreground">
+          <Info className="mt-0.5 size-4 shrink-0 text-primary" />
+          <p>
+            You have{" "}
+            <span className="font-medium text-foreground">
+              {unpaidCount} unpaid booking{unpaidCount === 1 ? "" : "s"}
+            </span>
+            . Complete Stripe Checkout from the actions column to confirm{" "}
+            {unpaidCount === 1 ? "it" : "them"} — paid bookings are confirmed
+            immediately.
+          </p>
+        </div>
+      )}
+
+      {!error && data && unpaidCount === 0 && hasBookings && (
+        <div className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-sm text-muted-foreground">
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+          <p>
+            All payments are up to date. Your bookings are confirmed and ready
+            for the owner to prepare.
+          </p>
+        </div>
+      )}
 
       {error ? (
         <ErrorCard message={error} onRetry={refresh} />
