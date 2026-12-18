@@ -18,7 +18,6 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { fadeUp, staggerContainer } from "@/lib/motion"
-import { cn } from "@/lib/utils"
 
 const CATEGORY_TILES = [
   { label: "Construction", icon: HardHat, query: "Construction Equipment" },
@@ -48,7 +47,7 @@ export function Hero() {
   }
 
   return (
-    <section className="bg-blueprint relative overflow-hidden border-b border-border/70">
+    <section className="relative overflow-hidden border-b border-border/70">
       <div className="pointer-events-none absolute -top-32 -right-24 size-96 rounded-full bg-primary/25 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -left-24 size-80 rounded-full bg-primary/15 blur-3xl" />
 
@@ -154,16 +153,13 @@ export function Hero() {
           </motion.div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-            {CATEGORY_TILES.map((tile, index) => {
+            {CATEGORY_TILES.map((tile) => {
               const Icon = tile.icon
               return (
-                <motion.div key={tile.label} variants={fadeUp}>
+                <motion.div key={tile.label} variants={fadeUp} className="h-full">
                   <Link
                     href={`/equipment?category=${encodeURIComponent(tile.query)}`}
-                    className={cn(
-                      "group flex h-full flex-col justify-between gap-6 rounded-2xl border border-border bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-lg hover:shadow-primary/5",
-                      index % 2 === 1 && "sm:translate-y-5 sm:hover:translate-y-4"
-                    )}
+                    className="group flex h-full flex-col justify-between gap-6 rounded-2xl border border-border bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-lg hover:shadow-primary/5"
                   >
                     <span className="flex size-11 items-center justify-center rounded-xl bg-primary/15 text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                       <Icon className="size-5.5" />
@@ -185,7 +181,7 @@ export function Hero() {
 
           <motion.div
             variants={fadeUp}
-            className="mt-8 flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:mt-12"
+            className="mt-8 flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm"
           >
             <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/15">
               <ShieldCheck className="size-5 text-primary" />
