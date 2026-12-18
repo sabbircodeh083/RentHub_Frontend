@@ -153,7 +153,7 @@ export function ImageUploadField({
       </div>
 
       <p className="text-xs leading-relaxed text-muted-foreground">
-        {hint ?? "JPEG, PNG, WEBP or GIF up to 3 MB. Uploads are stored securely by RentHub."}
+        {hint ?? "JPEG, PNG, WEBP or GIF up to 3 MB. Uploads are stored on imgbb."}
       </p>
       {uploadError && (
         <p className="text-xs font-medium text-destructive" role="alert">

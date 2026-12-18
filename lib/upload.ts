@@ -25,7 +25,7 @@ function readFileAsDataUrl(file: File) {
 
 /**
  * Uploads an image through the backend upload endpoint and returns its public
- * URL. The image is stored server-side, so no third-party API key is exposed.
+ * URL. The image is stored on imgbb when configured, with a database fallback.
  */
 export async function uploadImageFile(file: File) {
   if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) {
