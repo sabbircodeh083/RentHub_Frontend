@@ -26,9 +26,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import { authClient } from "@/lib/auth-client"
-import { DEMO_ACCOUNTS } from "@/lib/constants"
 import { dashboardHome } from "@/lib/roles"
-import { cn } from "@/lib/utils"
 
 export function GoogleIcon({ className }: { className?: string }) {
   return (
@@ -121,14 +119,6 @@ export function LoginForm() {
       )
       setGoogleLoading(false)
     }
-  }
-
-  function fillDemoAccount(index: number) {
-    const account = DEMO_ACCOUNTS[index]
-    setEmail(account.email)
-    setPassword(account.password)
-    setError(null)
-    toast.info(`${account.label} demo credentials filled in.`)
   }
 
   const registerHref = redirectTo
@@ -252,37 +242,6 @@ export function LoginForm() {
             )}
           </Button>
         </form>
-
-        <div className="rounded-xl border border-border bg-muted/40 p-3.5">
-          <p className="text-xs font-semibold tracking-wide text-foreground uppercase">
-            Try a demo account
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Click a role to fill in its demo credentials.
-          </p>
-          <div className="mt-3 grid gap-2 sm:grid-cols-3">
-            {DEMO_ACCOUNTS.map((account, index) => (
-              <button
-                key={account.label}
-                type="button"
-                onClick={() => fillDemoAccount(index)}
-                className={cn(
-                  "rounded-lg border border-border bg-background px-2.5 py-2 text-left transition-colors hover:border-primary/60 hover:bg-accent"
-                )}
-              >
-                <span className="block text-xs font-semibold text-foreground">
-                  {account.label}
-                </span>
-                <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">
-                  {account.email}
-                </span>
-                <span className="block truncate text-[11px] text-muted-foreground">
-                  {account.password}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
 
         <p className="text-center text-sm text-muted-foreground">
           New to RentHub?{" "}

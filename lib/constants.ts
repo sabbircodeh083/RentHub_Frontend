@@ -157,27 +157,6 @@ export const HOW_IT_WORKS = [
   },
 ]
 
-export const DEMO_ACCOUNTS = [
-  {
-    label: "Customer",
-    email: "customer@renthub.com",
-    password: "Customer@123",
-    description: "Browse, favorite, book and pay for equipment.",
-  },
-  {
-    label: "Owner",
-    email: "owner@renthub.com",
-    password: "Owner@123",
-    description: "List equipment, manage rentals and track earnings.",
-  },
-  {
-    label: "Admin",
-    email: "admin@renthub.com",
-    password: "Admin@123",
-    description: "Approve listings, manage users and monitor rentals.",
-  },
-]
-
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/equipment", label: "All Equipment" },
